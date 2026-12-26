@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front-end demos</title>
+<style>
+  :root{--bg:#0a0d14;--card:#121826;--line:rgba(255,255,255,.1);--txt:#e9eef8;--dim:#98a5bd;--acc:#4fd1c5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+       line-height:1.6;min-height:100vh;display:grid;place-items:center;padding:48px 20px;
+       background-image:radial-gradient(600px 300px at 80% -10%,rgba(79,209,197,.18),transparent 70%)}
+  .wrap{width:min(1000px,100%)}
+  h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;margin-bottom:10px}
+  p{color:var(--dim);margin-bottom:34px;max-width:60ch}
+  .grid{display:grid;gap:16px}
+  @media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+  a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;padding:24px;
+        background:var(--card);transition:.22s}
+  a.card:hover{transform:translateY(-4px);border-color:rgba(79,209,197,.5)}
+  a.card small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:800}
+  a.card h2{font-size:1.15rem;margin:10px 0 6px}
+  a.card span{color:var(--dim);font-size:.9rem}
+  footer{margin-top:34px;color:#6f7d94;font-size:.82rem}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Front-end demo pages</h1>
+    <p>Three self-contained landing pages built as design exercises: responsive, no frameworks, no external assets. All brands and copy are fictional.</p>
+    <div class="grid">
+      <a class="card" href="restaurant.html"><small>Restaurant</small><h2>Olive &amp; Ember</h2><span>Seasonal kitchen: menu, story, reservation form.</span></a>
+      <a class="card" href="clinic.html"><small>Clinic</small><h2>Northlight Clinic</h2><span>Family practice: services, visit flow, booking form.</span></a>
+      <a class="card" href="saas.html"><small>SaaS</small><h2>Orbitly</h2><span>Product analytics: hero, dashboard shot, pricing, FAQ.</span></a>
+    </div>
+    <footer>Design demos · hand-written HTML, CSS and a little JavaScript.</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olive &amp; Ember — Seasonal Kitchen</title>
+<meta name="description" content="A seasonal kitchen landing page demo: menu, story, reservations.">
+<style>
+  :root{
+    --ink:#1b1512; --cream:#f7f1e6; --olive:#5d6b3a; --ember:#c2552b; --gold:#d9a441;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1120px,92vw);margin-inline:auto}
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(247,241,230,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(27,21,18,.08)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.15rem;letter-spacing:.02em}
+  .brand .dot{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--gold),var(--ember) 70%);box-shadow:0 0 0 4px rgba(194,85,43,.12)}
+  nav{display:none;gap:26px;font-size:.92rem}
+  nav a{color:inherit;text-decoration:none;opacity:.75}
+  nav a:hover{opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:600;
+       padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--cream);text-decoration:none;transition:.2s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(27,21,18,.25)}
+  @media(min-width:820px){nav{display:flex}}
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:64px 0 0}
+  .hero-grid{display:grid;gap:40px;align-items:center}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;padding-bottom:56px}}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--olive);font-weight:700}
+  .kicker::before{content:"";width:26px;height:1px;background:var(--olive)}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.04;letter-spacing:-.02em;margin:18px 0 18px}
+  h1 em{font-style:italic;color:var(--ember)}
+  .lede{font-size:1.05rem;max-width:46ch;opacity:.8}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero-art{position:relative;aspect-ratio:4/5;border-radius:220px 220px 24px 24px;overflow:hidden;
+    background:
+      radial-gradient(circle at 70% 20%,rgba(217,164,65,.55),transparent 55%),
+      radial-gradient(circle at 25% 75%,rgba(93,107,58,.6),transparent 60%),
+      linear-gradient(160deg,#2a211c,#4a3527 60%,#1b1512);
+    box-shadow:0 30px 60px -30px rgba(27,21,18,.55)}
+  .hero-art::after{content:"";position:absolute;inset:14% 18% 26% 18%;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,#f7f1e6,#e8d6b8 55%,#c2552b 100%);filter:blur(1px);opacity:.9}
+  .hero-art span{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:var(--serif);color:#f7f1e6;font-size:.95rem;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+  /* strip */
+  .strip{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(27,21,18,.12);margin-top:48px;border-radius:18px;overflow:hidden}
+  @media(min-width:820px){.strip{grid-template-columns:repeat(4,1fr)}}
+  .strip div{background:var(--cream);padding:22px 20px}
+  .strip b{display:block;font-family:var(--serif);font-size:1.5rem}
+  .strip small{opacity:.65;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+  /* sections */
+  section{padding:72px 0}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:34px}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.1;letter-spacing:-.01em}
+  .sec-head p{max-width:42ch;opacity:.7;font-size:.98rem}
+  .menu{display:grid;gap:18px}
+  @media(min-width:760px){.menu{grid-template-columns:repeat(3,1fr)}}
+  .dish{background:#fff;border:1px solid rgba(27,21,18,.08);border-radius:20px;padding:24px;transition:.25s}
+  .dish:hover{transform:translateY(-4px);box-shadow:0 24px 40px -32px rgba(27,21,18,.6)}
+  .dish .tag{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);font-weight:700}
+  .dish h3{font-family:var(--serif);font-size:1.25rem;margin:10px 0 8px}
+  .dish p{font-size:.92rem;opacity:.72}
+  .dish .price{margin-top:16px;font-weight:700;font-family:var(--serif);font-size:1.1rem;color:var(--olive)}
+  .story{background:#20180f;color:#f4ead8}
+  .story .hero-grid{align-items:start}
+  .story .art{aspect-ratio:1;border-radius:24px;background:
+      conic-gradient(from 140deg at 50% 50%,#c2552b,#d9a441,#5d6b3a,#20180f);filter:saturate(.9)}
+  .story p{opacity:.8;margin-bottom:14px}
+  .story .kicker{color:var(--gold)}
+  .story .kicker::before{background:var(--gold)}
+  .quote{font-family:var(--serif);font-size:1.35rem;line-height:1.45;border-left:2px solid var(--gold);padding-left:20px;margin:26px 0;opacity:.95}
+  /* reserve */
+  .reserve{background:linear-gradient(180deg,#f7f1e6,#efe4d1)}
+  .panel{background:#fff;border-radius:26px;padding:32px;box-shadow:0 40px 70px -50px rgba(27,21,18,.7)}
+  .fields{display:grid;gap:14px;margin-top:22px}
+  @media(min-width:640px){.fields{grid-template-columns:repeat(3,1fr)}}
+  label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6;font-weight:700}
+  input,select{width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(27,21,18,.18);font:inherit;background:#fdfaf4}
+  footer{padding:40px 0;border-top:1px solid rgba(27,21,18,.1);font-size:.85rem;opacity:.7;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><span class="dot"></span>Olive &amp; Ember</div>
+    <nav>
+      <a href="#menu">Menu</a><a href="#story">Our story</a><a href="#reserve">Reservations</a>
+    </nav>
+    <a class="btn" href="#reserve">Book a table</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Seasonal kitchen · open fire</span>
+      <h1>Food cooked <em>slowly</em>, served with the season.</h1>
+      <p class="lede">A small kitchen built around a wood oven and whatever the market gives us that morning. Twelve tables, one menu, no shortcuts.</p>
+      <div class="cta">
+        <a class="btn" href="#menu">See this week's menu</a>
+        <a class="btn ghost" href="#story">How we cook</a>
+      </div>
+    </div>
+    <div class="hero-art"><span>Wood fired · daily</span></div>
+  </div>
+  <div class="wrap">
+    <div class="strip">
+      <div><b>12</b><small>Tables only</small></div>
+      <div><b>7</b><small>Course changes a year</small></div>
+      <div><b>3</b><small>Local farms</small></div>
+      <div><b>1</b><small>Wood oven</small></div>
+    </div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>This week at the pass</h2>
+      <p>The menu moves with the harvest. These three stay on all season because people keep asking for them.</p>
+    </div>
+    <div class="menu">
+      <article class="dish"><span class="tag">To start</span><h3>Charred leek &amp; hazelnut</h3><p>Leeks from the fire, toasted hazelnut, sheep's yoghurt, lemon oil.</p><div class="price">—</div></article>
+      <article class="dish"><span class="tag">From the oven</span><h3>Ember flatbread</h3><p>Slow dough, olive oil, smoked tomato, oregano picked the same morning.</p><div class="price">—</div></article>
+      <article class="dish"><span class="tag">To finish</span><h3>Burnt honey tart</h3><p>Honey caramelised on the hearth, cultured cream, sea salt.</p><div class="price">—</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="story">
+  <div class="wrap hero-grid">
+    <div class="art"></div>
+    <div>
+      <span class="kicker">Our story</span>
+      <h2 style="margin:16px 0 20px">A kitchen that follows the market</h2>
+      <p>We buy small and often. What arrives that morning decides what gets cooked that night, which is why the menu is short and why it changes.</p>
+      <p>Everything passes through one fire, so the flavours stay close to the ingredients instead of the sauce.</p>
+      <blockquote class="quote">“If it grows together, it cooks together.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="reserve" class="reserve">
+  <div class="wrap">
+    <div class="panel">
+      <div class="sec-head" style="margin-bottom:8px">
+        <h2>Reserve a table</h2>
+        <p>Evenings fill quickly. Pick a day and a party size and we will hold it.</p>
+      </div>
+      <form class="fields" onsubmit="event.preventDefault();this.querySelector('.msg').textContent='This is a design demo — nothing was submitted.'">
+        <div><label for="d">Date</label><input id="d" type="date"></div>
+        <div><label for="p">Party</label>
+          <select id="p"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select>
+        </div>
+        <div><label for="t">Time</label>
+          <select id="t"><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option></select>
+        </div>
+        <div style="grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <button class="btn" type="submit">Hold my table</button>
+          <span class="msg" style="font-size:.9rem;opacity:.7"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>Olive &amp; Ember — fictional brand, design demo</span>
+  <span>Built as a front-end showcase</span>
+</footer>
+</body>
+</html>
